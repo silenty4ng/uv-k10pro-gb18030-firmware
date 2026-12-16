@@ -1,11 +1,11 @@
 """
-生成「GB18030 字库 + 新取字路径」的 K10Pro 固件。
+生成「GB18030 字库 + 新取字路径」的 K10Pro 固件（v8.01.53）。
 
-改动点（仅两处，都在 0x08012834 的文本绘制函数里）：
-  1) 0x08012886  cmp r0,#0xA1  ->  cmp r0,#0x81
+改动点（仅两处，都在 0x0801299C 的文本绘制函数里）：
+  1) 0x080129EE  cmp r0,#0xA1  ->  cmp r0,#0x81
      让 0x81–0xA0 引导的 GBK 双字节也进字库分支（原逻辑当 ASCII 丢掉）。
-  2) 0x08012894 起 52 字节的「算偏移 + 两次 flash 读」替换成
-     bl draw_gb / b 循环尾部；新取字代码追加在镜像末尾 0x0801D7EC。
+  2) 0x080129FC 起 52 字节的「算偏移 + 两次 flash 读」替换成
+     bl draw_gb / b 循环尾部；新取字代码追加在镜像末尾 0x0801D9A0。
 
 未改动：ASCII 7×14 路径、居中/左对齐排版、页缓冲约定、原厂字模。
 """
@@ -20,16 +20,16 @@ import gb_decoder
 from keystone import Ks, KS_ARCH_ARM, KS_MODE_THUMB
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / 'K10PRO_CHI_v8.01.49_publish.bin'
+SRC = ROOT / 'K10PRO中文_v8.01.53_publish.bin'
 FONT = ROOT / 'uv-k10pro-gb18030-l1-font' / 'gb18030_l1_font_k10.bin'
-OUT = ROOT / 'K10PRO_CHI_v8.01.49_gb18030.bin'
+OUT = ROOT / 'K10PRO中文_v8.01.53_gb18030.bin'
 
-LEAD_CMP = 0x08012886
-CENTER = 0x0801286C
-CENTER_END = 0x08012880
-HOOK = 0x08012894
-HOOK_END = 0x080128C8      # 原代码 0x080128C8 是 b 0x080129FE，保留
-LOOP_TAIL = 0x08012906
+LEAD_CMP = 0x080129EE
+CENTER = 0x080129D4
+CENTER_END = 0x080129E8
+HOOK = 0x080129FC
+HOOK_END = 0x08012A30      # 原代码 0x08012A30 是 b 0x08012B66，保留
+LOOP_TAIL = 0x08012A6E
 
 
 def assemble_stub(code_addr):

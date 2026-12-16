@@ -9,13 +9,13 @@ GB18030 字库取字代码（ARMv6-M / 16 位 Thumb）。
 内部函数：
   decode_glyph(r0=字形号, r1=输出32B, r2=允许基准字) —— 递归深度 ≤2
   rec_offset(r0=字形号) -> r0=记录在 data 区的偏移
-  nor_read = 0x08017CD0（固件自带 flash 读：r0=源地址, r1=目标, r2=长度）
+  nor_read = 0x08017E64（固件自带 flash 读：r0=源地址, r1=目标, r2=长度）
 """
 import struct
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB
 from keystone import Ks, KS_ARCH_ARM, KS_MODE_THUMB
 
-NOR_READ = 0x08017CD0
+NOR_READ = 0x08017E64
 FONT_BASE = 0x0D7000
 
 CENTER_TEMPLATE = '''
@@ -72,7 +72,7 @@ draw_gb:
   ldr  r0, C_FONTBASE
   add  r1, sp, #16
   movs r2, #4
-  bl   #0x08017CD0
+  bl   #0x08017E64
   ldr  r0, [sp, #16]
   ldr  r1, C_MAGIC
   cmp  r0, r1
@@ -118,7 +118,7 @@ L_bs:
   adds r0, r0, r1
   add  r1, sp, #16
   movs r2, #4
-  bl   #0x08017CD0
+  bl   #0x08017E64
   movs r1, #0
 L_cmp:
   add  r0, sp, #0
@@ -167,13 +167,13 @@ L_legacy:
   ldr  r2, [sp, #48]
   adds r1, r6, r2
   movs r2, #16
-  bl   #0x08017CD0
+  bl   #0x08017E64
   ldr  r0, [sp, #16]
   adds r0, #16
   ldr  r2, [sp, #48]
   adds r1, r7, r2
   movs r2, #16
-  bl   #0x08017CD0
+  bl   #0x08017E64
   ldr  r4, [sp, #40]
   ldr  r5, [sp, #52]
   adds r5, #2
@@ -224,7 +224,7 @@ decode_glyph:
   adds r0, r0, r1
   add  r1, sp, #16
   movs r2, #6
-  bl   #0x08017CD0
+  bl   #0x08017E64
   add  r1, sp, #16
   ldrh r0, [r1, #2]
   add  r1, sp, #20
@@ -245,7 +245,7 @@ decode_glyph:
   adds r0, r1, r0
   add  r1, sp, #64
   movs r2, #2
-  bl   #0x08017CD0
+  bl   #0x08017E64
   add  r1, sp, #64
   ldrh r0, [r1]
   ldr  r1, [sp, #4]
@@ -280,7 +280,7 @@ L_dg_pcd:
   adds r0, r0, r1
   adds r0, #6
   add  r1, sp, #32
-  bl   #0x08017CD0
+  bl   #0x08017E64
   ldr  r4, [sp, #24]
   ldr  r5, [sp, #4]
   movs r0, #0
@@ -317,7 +317,7 @@ rec_offset:
   adds r0, r0, r1
   add  r1, sp, #8
   movs r2, #4
-  bl   #0x08017CD0
+  bl   #0x08017E64
   ldr  r4, [sp, #8]
   ldr  r0, [sp, #4]
   lsls r0, r0, #7
@@ -337,7 +337,7 @@ L_ro_n:
   ldr  r1, [sp, #12]
   adds r0, r0, r1
   add  r1, sp, #32
-  bl   #0x08017CD0
+  bl   #0x08017E64
   movs r1, #0
   ldr  r2, [sp, #16]
   ldr  r3, [sp, #12]

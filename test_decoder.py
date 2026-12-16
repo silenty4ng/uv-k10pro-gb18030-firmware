@@ -9,7 +9,7 @@ import thumb_emu
 from font_dev import Font
 
 FONT = Path(__file__).resolve().parent.parent / 'uv-k10pro-gb18030-l1-font' / 'gb18030_l1_font_k10.bin'
-CODE_ADDR = 0x0801D7EC
+CODE_ADDR = 0x0801D9A0
 
 
 def find_index(f, key):

@@ -1,5 +1,5 @@
 """
-整合测试：在解释器里跑补丁后镜像里「真实的」draw_text（0x08012834），
+整合测试：在解释器里跑补丁后镜像里「真实的」draw_text（0x0801299C），
 验证钩子 + 原 ASCII 路径 + 居中排版能一起工作。
 
 对照：用 Python 参考实现算出每个字符应落在显存的哪一列。
@@ -14,7 +14,7 @@ import patch
 import thumb_emu
 from font_dev import Font
 
-DRAW_TEXT = 0x08012834
+DRAW_TEXT = 0x0801299C
 STRLEN = 0x080002B4
 PAGE_BASE_VAR = 0x20000010
 FB = 0x20002000

@@ -5,10 +5,10 @@ UV-K10Pro 升级镜像（publish.bin）解包 / 回封。
 ContentNorOr / Util.CRC16XMODEM）：
 
   publish.bin = XOR(buf) + CRC16(buf)          CRC 小端，覆盖 XOR 后的前 len-2 字节
-  buf = image[0:0x2000] + "8.01.49\\0..." (16B) + image[0x2000:]
+  buf = image[0:0x2000] + "8.01.53\\0..." (16B) + image[0x2000:]
 
 XOR 表为 128 字节常量（CPS 里 ContentNorOr 的数组）。
-解包后得到 120,812 B 的裸镜像，装载地址 0x08000000。
+解包后得到 121,248 B 的裸镜像，装载地址 0x08000000。
 """
 import struct
 from pathlib import Path
@@ -52,7 +52,7 @@ def unpack(publish):
     return image, version
 
 
-def pack(image, version=b'8.01.49'):
+def pack(image, version=b'8.01.53'):
     ver = (version + b'\x00' * VER_LEN)[:VER_LEN]
     plain = image[:VER_POS] + ver + image[VER_POS:]
     obf = bytes(b ^ XOR_KEY[i % len(XOR_KEY)] for i, b in enumerate(plain))

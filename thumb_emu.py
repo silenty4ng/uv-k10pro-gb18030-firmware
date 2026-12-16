@@ -3,7 +3,7 @@
 用来在没有真机的情况下验证汇编语义（寄存器、标志位、栈帧、分支）。
 """
 FLASH_BASE = 0x0D7000
-NOR_READ = 0x08017CD0
+NOR_READ = 0x08017E64
 
 
 class EmuError(Exception):
